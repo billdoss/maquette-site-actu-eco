@@ -1,0 +1,55 @@
+<%- include('partials/head', { metaDescription: a.summary, ogImage: a.image ? shareUrl.replace(/\/article\/.*$/, '') + a.image : '' }) %>
+<% if (isPreview) { %><div class="preview-bar">Aperçu : cet article n'est pas encore publié (visible uniquement par l'équipe). <a href="/admin/articles/<%= a.id %>">Modifier</a></div><% } %>
+<div class="row">
+  <article class="col-main">
+    <header class="article-head">
+      <% if (a.kind === 'sponsorise') { %><span class="sponsored">CONTENU SPONSORISÉ</span> <% } %>
+      <a class="kicker" href="/rubrique/<%= a.cat_slug %>"><%= a.cat_name || '' %></a><% if (a.kind === 'interview' || a.kind === 'analyse') { %><span class="kicker"> · <%= h.KIND_LABELS[a.kind] %></span><% } %>
+      <h1><%= a.title %></h1>
+      <% if (a.summary) { %><p class="lead"><%= a.summary %></p><% } %>
+      <div class="byline">
+        <% if (a.author_name) { %><span>Par <a href="/auteur/<%= a.author_id %>"><%= a.author_name %></a></span><% } %>
+        <span>Publié le <%= h.shortDate(a.published_at) %> à <%= h.timeHM(a.published_at) %></span>
+        <% if (a.updated_at && a.published_at && h.parseDate(a.updated_at) - h.parseDate(a.published_at) > 3600000) { %><span>Mis à jour le <%= h.shortDate(a.updated_at) %></span><% } %>
+        <span><%= h.readingTime(a.body) %> min de lecture</span>
+      </div>
+    </header>
+    <% if (a.image) { %>
+      <figure style="margin:0"><div class="article-img"><img src="<%= a.image %>" alt="<%= a.image_caption || a.title %>"></div>
+      <% if (a.image_caption) { %><figcaption><%= a.image_caption %></figcaption><% } %></figure>
+    <% } %>
+    <% if (a.kind === 'interview' && a.interviewee) { %>
+      <div class="person" style="margin:24px 0"><div><b><%= a.interviewee %></b><span><%= a.interviewee_role %></span></div></div>
+    <% } %>
+    <div class="prose" style="margin-top:24px"><%- html %></div>
+    <div class="share">
+      <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(shareUrl) %>" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=<%= encodeURIComponent(shareUrl) %>" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/intent/post?url=<%= encodeURIComponent(shareUrl) %>&text=<%= encodeURIComponent(a.title) %>" target="_blank" rel="noopener">X</a>
+      <a href="https://wa.me/?text=<%= encodeURIComponent(a.title + ' ' + shareUrl) %>" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <% if (related.length) { %>
+    <section class="section" style="margin-top:24px">
+      <div class="sec-head"><h2>À lire aussi</h2></div>
+      <div class="grid g3">
+        <% related.forEach((r) => { %>
+        <article class="card">
+          <a href="/article/<%= r.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/pic', { a: r }) %></a>
+          <h3 style="font-size:18px"><a href="/article/<%= r.slug %>"><%= r.title %></a></h3>
+        </article>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
+  </article>
+  <aside class="col-side">
+    <%- include('partials/ad', { slot: 'article', cls: 'ad-mpu' }) %>
+    <% if (popular.length) { %>
+    <div class="box popular">
+      <h2>Les plus lus</h2>
+      <ol><% popular.forEach((p) => { %><li><a href="/article/<%= p.slug %>"><%= p.title %></a></li><% }) %></ol>
+    </div>
+    <% } %>
+  </aside>
+</div>
+<%- include('partials/foot') %>

@@ -1,0 +1,29 @@
+{
+  "name": "commerceinfo",
+  "version": "1.0.0",
+  "description": "CommerceInfo – site d’actualités économiques Côte d’Ivoire & Afrique, avec espace de rédaction",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js",
+    "seed:demo": "node seed.js --demo"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "better-sqlite3-session-store": "^0.1.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "marked": "^18.4.1",
+    "multer": "^2.5.0",
+    "sanitize-html": "^2.18.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

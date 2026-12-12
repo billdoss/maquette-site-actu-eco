@@ -1,0 +1,14 @@
+<%- include('_top') %>
+<div class="top"><h1>Messages reçus</h1></div>
+<% messages.forEach((m) => { %>
+<div class="panel">
+  <div class="top" style="margin-bottom:8px">
+    <div><b><%= m.name %></b> · <a href="mailto:<%= m.email %>?subject=<%= encodeURIComponent('Re: ' + (m.subject || 'Votre message')) %>"><%= m.email %></a><br><span class="hint"><%= h.shortDate(m.created_at) %> à <%= h.timeHM(m.created_at) %></span></div>
+    <form method="post" action="/admin/messages/<%= m.id %>/supprimer"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm" data-confirm="Supprimer ce message ?">Supprimer</button></form>
+  </div>
+  <% if (m.subject) { %><p style="margin:0 0 6px"><b><%= m.subject %></b></p><% } %>
+  <p style="margin:0;white-space:pre-wrap"><%= m.body %></p>
+</div>
+<% }) %>
+<% if (!messages.length) { %><div class="panel">Aucun message.</div><% } %>
+<%- include('_bottom') %>

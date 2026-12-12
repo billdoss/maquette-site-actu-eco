@@ -1,0 +1,38 @@
+<%- include('partials/head') %>
+<div class="row">
+  <div class="col-main">
+    <h1 class="page-title"><%= heading %></h1>
+    <% if (intro) { %><p class="page-intro"><%= intro %></p><% } %>
+    <% if (!articles.length) { %>
+      <div class="empty">Aucun article pour le moment.</div>
+    <% } %>
+    <div class="box">
+    <% articles.forEach((a) => { %>
+      <article class="hline">
+        <a href="/article/<%= a.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/pic', { a }) %></a>
+        <div>
+          <span class="kicker"><%= a.cat_name || '' %><%= a.kind !== 'article' ? ' · ' + h.KIND_LABELS[a.kind] : '' %></span>
+          <h3><a href="/article/<%= a.slug %>"><%= a.title %></a></h3>
+          <% if (a.summary) { %><p><%= a.summary %></p><% } %>
+          <div class="meta"><%= a.author_name ? 'Par ' + a.author_name + ' · ' : '' %><%= h.shortDate(a.published_at) %></div>
+        </div>
+      </article>
+    <% }) %>
+    </div>
+    <% if (pages > 1) { const sep = baseUrl.includes('?') ? '&' : '?'; %>
+    <nav class="pager" aria-label="Pagination">
+      <% if (page > 1) { %><a href="<%= baseUrl + sep %>page=<%= page - 1 %>">← Préc.</a><% } %>
+      <span class="cur"><%= page %> / <%= pages %></span>
+      <% if (page < pages) { %><a href="<%= baseUrl + sep %>page=<%= page + 1 %>">Suiv. →</a><% } %>
+    </nav>
+    <% } %>
+  </div>
+  <aside class="col-side">
+    <%- include('partials/ad', { slot: 'mpu', cls: 'ad-mpu' }) %>
+    <div class="box">
+      <h2>Toutes les rubriques</h2>
+      <% allCats.forEach((c) => { %><a href="/rubrique/<%= c.slug %>" style="display:block;padding:8px 0;border-top:1px solid var(--line);font-weight:500"><%= c.name %></a><% }) %>
+    </div>
+  </aside>
+</div>
+<%- include('partials/foot') %>

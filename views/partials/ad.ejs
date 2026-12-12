@@ -1,0 +1,9 @@
+<% const ad = ads[slot]; if (ad && ad.active && ad.image) { %>
+<div class="ad-wrap ad <%= cls %>" style="background:none;border:0">
+  <small>Publicité</small>
+  <% if (ad.url) { %><a href="<%= ad.url %>" target="_blank" rel="sponsored noopener" style="display:block;width:100%;height:100%"><img src="<%= ad.image %>" alt="Publicité"></a>
+  <% } else { %><img src="<%= ad.image %>" alt="Publicité"><% } %>
+</div>
+<% } else { %>
+<a class="ad <%= cls %>" href="/publicite">Votre publicité ici · <%= ad ? ad.label : '' %></a>
+<% } %>

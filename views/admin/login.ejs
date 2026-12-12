@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Connexion – Rédaction <%= site.name %></title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+<div class="login">
+  <div class="panel">
+    <h1 style="margin-bottom:4px"><%- /Info$/.test(site.name) ? site.name.slice(0, -4).replace(/[<>&]/g, '') + '<span style="color:#E8731A">Info</span>' : site.name.replace(/[<>&]/g, '') %></h1>
+    <p style="color:var(--muted);margin:0 0 20px">Espace rédaction</p>
+    <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+    <form method="post" action="/admin/connexion" class="fgrid">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>E-mail<input type="email" name="email" required value="<%= email %>" autocomplete="username" autofocus></label>
+      <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Se connecter</button>
+    </form>
+    <p style="margin:18px 0 0;font-size:13px"><a href="/">← Retour au site</a></p>
+  </div>
+</div>
+</body>
+</html>

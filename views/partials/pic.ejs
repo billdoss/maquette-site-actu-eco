@@ -1,0 +1,3 @@
+<div class="pic <%= typeof cls !== 'undefined' ? cls : '' %>">
+<% if (a && a.image) { %><img src="<%= a.image %>" alt="" loading="lazy"><% } else { %><span class="ph" aria-hidden="true"><%= site.name.charAt(0) %></span><% } %>
+</div>

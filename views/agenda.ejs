@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<h1 class="page-title">Agenda économique</h1>
+<p class="page-intro">Forums, salons, conférences, rencontres B2B et événements professionnels.</p>
+<div class="row">
+  <div class="col-main">
+    <div class="box">
+      <h2>À venir</h2>
+      <% upcoming.forEach((e) => { const dm = h.dayMonth(e.starts_on); %>
+        <div class="event" style="align-items:flex-start;padding:18px 0">
+          <div class="day"><b><%= dm.d %></b><span><%= dm.m %></span></div>
+          <div>
+            <div class="t" style="font-size:18px"><%= e.title %></div>
+            <div class="p"><%= h.shortDate(e.starts_on) %><%= e.ends_on && e.ends_on !== e.starts_on ? ' → ' + h.shortDate(e.ends_on) : '' %><%= e.place ? ' · ' + e.place : '' %></div>
+            <% if (e.description) { %><p style="margin:8px 0 0"><%= e.description %></p><% } %>
+            <% if (e.url) { %><p style="margin:8px 0 0"><a href="<%= e.url %>" target="_blank" rel="noopener" style="font-weight:700;color:var(--orange-dark)">Site de l'événement →</a></p><% } %>
+          </div>
+        </div>
+      <% }) %>
+      <% if (!upcoming.length) { %><p style="color:var(--muted)">Aucun événement à venir pour le moment.</p><% } %>
+    </div>
+    <% if (past.length) { %>
+    <div class="box" style="margin-top:24px">
+      <h2>Passés</h2>
+      <% past.forEach((e) => { %><div class="event"><div><div class="t"><%= e.title %></div><div class="p"><%= h.shortDate(e.starts_on) %><%= e.place ? ' · ' + e.place : '' %></div></div></div><% }) %>
+    </div>
+    <% } %>
+  </div>
+  <aside class="col-side">
+    <%- include('partials/ad', { slot: 'mpu', cls: 'ad-mpu' }) %>
+    <div class="box"><h2>Signaler un événement</h2><p style="color:var(--muted)">Vous organisez un événement économique ? <a href="/contact">Écrivez-nous</a>.</p></div>
+  </aside>
+</div>
+<%- include('partials/foot') %>

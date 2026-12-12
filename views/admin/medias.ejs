@@ -1,0 +1,20 @@
+<%- include('_top') %>
+<div class="top"><h1>Médiathèque</h1></div>
+<div class="panel">
+  <form method="post" action="/admin/medias" enctype="multipart/form-data" class="row-actions" style="align-items:center">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+    <button class="btn" type="submit">Ajouter l'image</button>
+    <span class="hint">5 Mo max. Puis « Copier le code » et collez-le dans le texte d'un article.</span>
+  </form>
+</div>
+<div class="media-grid">
+  <% files.forEach((f) => { %>
+  <figure>
+    <a href="<%= f.url %>" target="_blank"><img src="<%= f.url %>" alt="" loading="lazy"></a>
+    <figcaption><button class="btn ghost sm" type="button" data-copy="![Légende](<%= f.url %>)">Copier le code</button></figcaption>
+  </figure>
+  <% }) %>
+</div>
+<% if (!files.length) { %><p class="hint">Aucune image pour l'instant.</p><% } %>
+<%- include('_bottom') %>

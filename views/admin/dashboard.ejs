@@ -1,0 +1,31 @@
+<%- include('_top') %>
+<div class="top"><h1>Bonjour <%= currentUser.name %></h1><a class="btn orange" href="/admin/articles/nouveau">+ Nouvel article</a></div>
+<div class="stats">
+  <div class="stat"><b><%= stats.published %></b><span>articles publiés</span></div>
+  <div class="stat"><b><%= stats.drafts %></b><span>brouillons</span></div>
+  <div class="stat"><b><%= stats.views.toLocaleString('fr-FR') %></b><span>lectures au total</span></div>
+  <div class="stat"><b><%= stats.subscribers %></b><span>abonnés newsletter</span></div>
+  <div class="stat"><b><%= stats.messages %></b><span>messages reçus</span></div>
+</div>
+<div class="fgrid f2" style="align-items:start">
+  <div class="panel">
+    <h2>Derniers articles modifiés</h2>
+    <div class="tbl"><table>
+      <% recent.forEach((a) => { %>
+      <tr>
+        <td><a href="/admin/articles/<%= a.id %>"><b><%= a.title %></b></a><br><span class="hint"><%= a.cat_name || 'Sans rubrique' %> · <%= a.author_name || '—' %></span></td>
+        <td><%- include('_status', { a }) %></td>
+      </tr>
+      <% }) %>
+      <% if (!recent.length) { %><tr><td>Aucun article. <a href="/admin/articles/nouveau">Écrire le premier</a>.</td></tr><% } %>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h2>Les plus lus</h2>
+    <div class="tbl"><table>
+      <% top.forEach((a) => { %><tr><td><a href="/article/<%= a.slug %>" target="_blank"><%= a.title %></a></td><td style="text-align:right"><b><%= a.views %></b></td></tr><% }) %>
+      <% if (!top.length) { %><tr><td class="hint">Pas encore de lectures.</td></tr><% } %>
+    </table></div>
+  </div>
+</div>
+<%- include('_bottom') %>

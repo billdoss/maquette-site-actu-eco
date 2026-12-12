@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= title %> – Rédaction <%= site.name %></title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/admin.css">
+<script src="/static/js/site.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Rédaction">
+    <a class="logo" href="/admin"><%- /Info$/.test(site.name) ? site.name.slice(0, -4).replace(/[<>&]/g, '') + '<span>Info</span>' : site.name.replace(/[<>&]/g, '') %></a>
+    <div class="me"><%= currentUser.name %> · <%= currentUser.role === 'admin' ? 'Administrateur' : 'Rédacteur' %></div>
+    <% const nav = (href, label, exact) => `<a class="item ${ (exact ? path === href || path === href + '/' : path.startsWith(href)) ? 'on' : ''}" href="${href}">${label}</a>`; %>
+    <%- nav('/admin', 'Tableau de bord', true) %>
+    <div class="grp">Contenus</div>
+    <%- nav('/admin/articles', 'Articles') %>
+    <%- nav('/admin/medias', 'Médiathèque') %>
+    <%- nav('/admin/agenda', 'Agenda') %>
+    <%- nav('/admin/marches', 'Marchés & chiffre') %>
+    <% if (currentUser.role === 'admin') { %>
+    <div class="grp">Administration</div>
+    <%- nav('/admin/publicites', 'Publicités') %>
+    <%- nav('/admin/rubriques', 'Rubriques') %>
+    <%- nav('/admin/utilisateurs', 'Équipe') %>
+    <%- nav('/admin/newsletter', 'Newsletter') %>
+    <%- nav('/admin/messages', 'Messages') %>
+    <%- nav('/admin/reglages', 'Réglages') %>
+    <% } %>
+    <div class="grp">Moi</div>
+    <%- nav('/admin/compte', 'Mon compte') %>
+    <a class="item" href="/" target="_blank">Voir le site ↗</a>
+    <form method="post" action="/admin/deconnexion"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm" type="submit" style="width:100%">Se déconnecter</button></form>
+  </nav>
+  <div class="content">
+  <% if (flash) { %><div class="notice <%= flash.type %>" role="status"><%= flash.text %></div><% } %>

@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<% const f = typeof form !== 'undefined' ? form : {}; %>
+<h1 class="page-title">Contact</h1>
+<p class="page-intro">Une information, un communiqué, une demande publicitaire ? Écrivez à la rédaction<%= site.contact ? ' ou à ' : '' %><% if (site.contact) { %><a href="mailto:<%= site.contact %>"><%= site.contact %></a><% } %>.</p>
+<div class="box" style="max-width:720px">
+<% if (sent) { %>
+  <h2>Merci !</h2><p>Votre message a bien été envoyé. La rédaction vous répondra rapidement.</p>
+<% } else { %>
+  <% if (typeof error !== 'undefined' && error) { %><div class="notice error"><%= error %></div><% } %>
+  <form class="form" method="post" action="/contact">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Nom<input name="name" required maxlength="120" value="<%= f.name || '' %>" autocomplete="name"></label>
+    <label>E-mail<input type="email" name="email" required value="<%= f.email || '' %>" autocomplete="email"></label>
+    <label>Objet<input name="subject" maxlength="200" value="<%= f.subject || '' %>"></label>
+    <label>Message<textarea name="body" required><%= f.body || '' %></textarea></label>
+    <div><button class="btn" type="submit">Envoyer</button></div>
+  </form>
+<% } %>
+</div>
+<%- include('partials/foot') %>

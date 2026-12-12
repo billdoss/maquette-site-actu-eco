@@ -1,0 +1,142 @@
+<%- include('partials/head') %>
+
+<% if (!featured) { %>
+  <div class="empty" style="margin-bottom:32px">
+    <h2 style="margin-bottom:8px">Bienvenue sur <%= site.name %></h2>
+    <p>Aucun article publié pour l'instant. Connectez-vous à l'<a href="/admin">espace rédaction</a> pour publier le premier.</p>
+  </div>
+<% } %>
+
+<section class="row">
+  <div class="col-main" style="display:flex;flex-direction:column;gap:28px">
+    <% if (featured) { %>
+    <article class="hero">
+      <%- include('partials/pic', { a: featured }) %>
+      <div class="txt">
+        <span class="label">À la Une<%= featured.cat_name ? ' · ' + featured.cat_name : '' %></span>
+        <h1><a href="/article/<%= featured.slug %>"><%= featured.title %></a></h1>
+        <% if (featured.summary) { %><p><%= featured.summary %></p><% } %>
+        <div class="meta"><%= featured.author_name ? 'Par ' + featured.author_name + ' · ' : '' %><%= h.ago(featured.published_at) %> · <%= h.readingTime(featured.body) %> min de lecture</div>
+      </div>
+    </article>
+    <% } %>
+    <% if (secondary.length) { %>
+    <div class="grid g3">
+      <% secondary.forEach((a) => { %>
+      <article class="card">
+        <a href="/article/<%= a.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/pic', { a }) %></a>
+        <span class="kicker"><%= a.cat_name || '' %></span>
+        <h3><a href="/article/<%= a.slug %>"><%= a.title %></a></h3>
+      </article>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+
+  <aside class="col-side">
+    <div class="box feed">
+      <h2>Dernières actualités</h2>
+      <% feed.forEach((a) => { %>
+        <a href="/article/<%= a.slug %>"><span class="t"><%= h.feedTime(a.published_at) %></span><span class="ti"><%= a.title %></span></a>
+      <% }) %>
+      <% if (!feed.length) { %><p style="color:var(--muted)">Les dernières publications apparaîtront ici.</p><% } %>
+    </div>
+    <%- include('partials/ad', { slot: 'mpu', cls: 'ad-mpu' }) %>
+  </aside>
+</section>
+
+<section class="section markets">
+  <div class="intro">
+    <span class="kicker">Finance & Marchés</span>
+    <h2>Les marchés en un coup d'œil</h2>
+    <p>BRVM, devises et matières premières.</p>
+    <p style="margin-top:20px"><a class="btn orange" href="/rubrique/finance">Actualité financière</a></p>
+  </div>
+  <div class="cards">
+    <% markets.forEach((m) => { %>
+    <div class="mk">
+      <div class="n"><%= m.name %></div>
+      <div class="v"><%= m.value %></div>
+      <div class="c <%= m.direction %>"><%= m.direction === 'up' ? '▲ ' : m.direction === 'down' ? '▼ ' : '' %><%= m.change %></div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<% if (zone.length) { %>
+<section class="section">
+  <div class="sec-head"><h2>Côte d'Ivoire & Afrique</h2><a href="/rubrique/cote-divoire">Tout voir →</a></div>
+  <div class="grid g4">
+    <% zone.forEach((a) => { %>
+    <article class="tile">
+      <a href="/article/<%= a.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/pic', { a }) %></a>
+      <div class="body"><span class="kicker"><%= a.cat_name || '' %></span><h3><a href="/article/<%= a.slug %>"><%= a.title %></a></h3></div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/ad', { slot: 'billboard', cls: 'ad-billboard' }) %>
+
+<% if (business.length) { %>
+<section class="section">
+  <div class="sec-head"><h2>Entreprises & Investissements</h2><a href="/rubrique/entreprises">Tout voir →</a></div>
+  <div class="grid g3">
+    <% business.forEach((a) => { %>
+    <article class="card">
+      <a href="/article/<%= a.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/pic', { a }) %></a>
+      <span class="kicker"><%= a.cat_name || '' %></span>
+      <h3><a href="/article/<%= a.slug %>"><%= a.title %></a></h3>
+      <% if (a.summary) { %><p><%= a.summary %></p><% } %>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="section row">
+  <div class="col-main">
+    <div class="sec-head"><h2>Interviews & Analyses</h2><a href="/rubrique/analyses">Tout voir →</a></div>
+    <div class="grid g2">
+      <% if (interview) { %>
+      <article class="quote-card">
+        <div class="person">
+          <%- include('partials/pic', { a: interview }) %>
+          <div><b><%= interview.interviewee || interview.author_name %></b><span><%= interview.interviewee_role %></span></div>
+        </div>
+        <span class="kicker">Interview</span>
+        <blockquote><a href="/article/<%= interview.slug %>">« <%= interview.quote || interview.title %> »</a></blockquote>
+      </article>
+      <% } %>
+      <% analyses.slice(0, interview ? 1 : 2).forEach((a) => { %>
+      <article class="analysis-card">
+        <span class="kicker">Analyse · La parole aux experts</span>
+        <h3><a href="/article/<%= a.slug %>"><%= a.title %></a></h3>
+        <% if (a.summary) { %><p><%= a.summary %></p><% } %>
+        <div class="meta"><%= a.author_name ? 'Par ' + a.author_name + ' · ' : '' %><%= h.readingTime(a.body) %> min</div>
+      </article>
+      <% }) %>
+      <% if (!interview && !analyses.length) { %><div class="empty">Les interviews et analyses publiées apparaîtront ici.</div><% } %>
+    </div>
+  </div>
+  <aside class="col-side">
+    <% if (figure.value) { %>
+    <div class="figure">
+      <div class="kicker">Le chiffre de la semaine</div>
+      <div class="val"><%= figure.value %></div>
+      <p><%= figure.text %></p>
+    </div>
+    <% } %>
+    <div class="box">
+      <h2>Agenda économique</h2>
+      <% events.forEach((e) => { const dm = h.dayMonth(e.starts_on); %>
+        <div class="event"><div class="day"><b><%= dm.d %></b><span><%= dm.m %></span></div><div><div class="t"><%= e.title %></div><div class="p"><%= e.place %></div></div></div>
+      <% }) %>
+      <% if (!events.length) { %><p style="color:var(--muted)">Aucun événement à venir.</p><% } %>
+      <p style="margin:12px 0 0"><a href="/agenda" style="font-weight:700;color:var(--orange-dark)">Tout l'agenda →</a></p>
+    </div>
+  </aside>
+</section>
+
+<%- include('partials/foot') %>

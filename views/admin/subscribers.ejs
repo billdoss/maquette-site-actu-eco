@@ -1,0 +1,14 @@
+<%- include('_top') %>
+<div class="top"><h1>Newsletter <span class="hint">(<%= subscribers.length %> abonnés)</span></h1><a class="btn" href="/admin/newsletter.csv">Exporter en CSV</a></div>
+<p class="hint" style="margin-top:-10px">Importez le fichier CSV dans votre outil d'envoi (Brevo, Mailchimp…) pour envoyer la newsletter.</p>
+<div class="panel tbl">
+  <table>
+    <thead><tr><th>E-mail</th><th>Inscription</th><th></th></tr></thead>
+    <% subscribers.forEach((s) => { %>
+    <tr><td><%= s.email %></td><td><%= h.shortDate(s.created_at) %></td>
+      <td><form method="post" action="/admin/newsletter/<%= s.id %>/supprimer"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm" data-confirm="Désinscrire <%= s.email %> ?">Retirer</button></form></td></tr>
+    <% }) %>
+    <% if (!subscribers.length) { %><tr><td colspan="3">Aucun abonné pour l'instant.</td></tr><% } %>
+  </table>
+</div>
+<%- include('_bottom') %>

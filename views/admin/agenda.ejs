@@ -1,0 +1,39 @@
+<%- include('_top') %>
+<div class="top"><h1>Agenda économique</h1></div>
+<% const e = edit || {}; %>
+<div class="panel">
+  <h2><%= edit ? "Modifier l'événement" : 'Ajouter un événement' %></h2>
+  <form method="post" action="/admin/agenda" class="fgrid">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <% if (edit) { %><input type="hidden" name="id" value="<%= e.id %>"><% } %>
+    <div class="fgrid f2">
+      <label>Titre<input type="text" name="title" required value="<%= e.title || '' %>"></label>
+      <label>Lieu<input type="text" name="place" value="<%= e.place || '' %>"></label>
+    </div>
+    <div class="fgrid f3">
+      <label>Début<input type="date" name="starts_on" required value="<%= e.starts_on || '' %>"></label>
+      <label>Fin <span class="hint">(facultatif)</span><input type="date" name="ends_on" value="<%= e.ends_on || '' %>"></label>
+      <label>Site web<input type="url" name="url" placeholder="https://" value="<%= e.url || '' %>"></label>
+    </div>
+    <label>Description<textarea name="description" rows="3"><%= e.description || '' %></textarea></label>
+    <div class="row-actions"><button class="btn" type="submit">Enregistrer</button><% if (edit) { %><a class="btn ghost" href="/admin/agenda">Annuler</a><% } %></div>
+  </form>
+</div>
+<div class="panel tbl">
+  <table>
+    <thead><tr><th>Date</th><th>Événement</th><th>Lieu</th><th></th></tr></thead>
+    <% events.forEach((ev) => { %>
+    <tr>
+      <td style="white-space:nowrap"><%= h.shortDate(ev.starts_on) %></td>
+      <td><b><%= ev.title %></b></td>
+      <td><%= ev.place %></td>
+      <td><div class="row-actions">
+        <a class="btn ghost sm" href="/admin/agenda?edit=<%= ev.id %>">Modifier</a>
+        <form method="post" action="/admin/agenda/<%= ev.id %>/supprimer"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm" data-confirm="Supprimer cet événement ?">Supprimer</button></form>
+      </div></td>
+    </tr>
+    <% }) %>
+    <% if (!events.length) { %><tr><td colspan="4">Aucun événement.</td></tr><% } %>
+  </table>
+</div>
+<%- include('_bottom') %>

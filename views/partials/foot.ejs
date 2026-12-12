@@ -1,0 +1,49 @@
+<section class="newsletter" id="newsletter">
+  <div>
+    <h2>La newsletter éco, chaque matin</h2>
+    <p>L'essentiel de l'économie ivoirienne et africaine dans votre boîte mail.</p>
+  </div>
+  <form action="/newsletter" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label class="sr" for="nl-email">Adresse e-mail</label>
+    <input id="nl-email" type="email" name="email" required placeholder="Votre adresse e-mail" autocomplete="email">
+    <button class="btn" type="submit">Je m'abonne</button>
+  </form>
+</section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap cols">
+    <div>
+      <div class="fname"><%- /Info$/.test(site.name) ? site.name.slice(0, -4).replace(/[<>&]/g, '') + '<span>Info</span>' : site.name.replace(/[<>&]/g, '') %></div>
+      <p style="line-height:1.6">Média numérique d'information économique, financière et entrepreneuriale en Côte d'Ivoire et en Afrique.</p>
+      <% const soc = Object.entries(site.social).filter(([, v]) => v); if (soc.length) { %>
+        <p><% soc.forEach(([k, v]) => { %><a href="<%= v %>" rel="noopener" target="_blank" style="display:inline;margin-right:12px"><%= { facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X', youtube: 'YouTube' }[k] %></a><% }) %></p>
+      <% } %>
+    </div>
+    <div>
+      <b>Rubriques</b>
+      <% menu.slice(0, 6).forEach((c) => { %><a href="/rubrique/<%= c.slug %>"><%= c.name %></a><% }) %>
+    </div>
+    <div>
+      <b>Thématiques</b>
+      <% allCats.filter((c) => !c.in_menu).slice(0, 7).forEach((c) => { %><a href="/rubrique/<%= c.slug %>"><%= c.name %></a><% }) %>
+    </div>
+    <div>
+      <b>Le média</b>
+      <a href="/a-propos">À propos</a>
+      <a href="/agenda">Agenda économique</a>
+      <a href="/publicite">Annoncer chez nous</a>
+      <a href="/contact">Contact</a>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/rss.xml">Flux RSS</a>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <span>© <%= new Date().getFullYear() %> <%= site.name %> · Abidjan, Côte d'Ivoire</span>
+    <a href="/admin" style="display:inline">Espace rédaction</a>
+  </div>
+</footer>
+</body>
+</html>
