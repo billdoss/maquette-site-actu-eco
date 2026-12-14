@@ -22,6 +22,13 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
 apt-get install -y curl git nginx ufw sqlite3 build-essential python3 ca-certificates gnupg
 
+# Petits serveurs (1 Go de RAM) : ajouter 1 Go de mémoire d'échange pour éviter les plantages.
+if [ "$(awk '/MemTotal/ {print $2}' /proc/meminfo)" -lt 1900000 ] && ! swapon --show | grep -q .; then
+  say "Ajout de 1 Go de mémoire d'échange (swap)"
+  fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 if ! command -v node >/dev/null || [ "$(node -v | cut -d. -f1 | tr -d v)" -lt 20 ]; then
   say "Installation de Node.js 22"
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
@@ -106,6 +113,12 @@ say "Pare-feu"
 ufw allow OpenSSH >/dev/null
 ufw allow 'Nginx Full' >/dev/null
 ufw --force enable >/dev/null
+# Images Ubuntu d'Oracle Cloud : leurs règles iptables bloquent les ports web par défaut.
+if [ -f /etc/iptables/rules.v4 ] && iptables -S INPUT | grep -q -- '-j REJECT'; then
+  say "Ouverture des ports 80 et 443 (règles Oracle Cloud)"
+  for p in 443 80; do iptables -C INPUT -p tcp --dport "$p" -j ACCEPT 2>/dev/null || iptables -I INPUT 1 -p tcp --dport "$p" -j ACCEPT; done
+  command -v netfilter-persistent >/dev/null && netfilter-persistent save || iptables-save > /etc/iptables/rules.v4
+fi
 
 HTTPS_OK=0
 if [ -n "$DOMAIN" ]; then
