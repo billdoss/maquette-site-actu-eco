@@ -35,14 +35,15 @@ Au premier démarrage, le compte administrateur est créé avec `ADMIN_EMAIL` et
 Le site a besoin d'un serveur Node.js et d'un **dossier persistant** pour la base de données et les images (`DATA_DIR`). Un hébergement de pages statiques (GitHub Pages, par exemple) ne suffit pas.
 
 ### Option 1 : un serveur VPS (le plus robuste)
-Sur un VPS Ubuntu (OVH, Hostinger, DigitalOcean…) :
+Commandez un VPS sous **Ubuntu 24.04**, faites pointer votre domaine vers son adresse IP (enregistrements DNS `A` pour `@` et `www`), connectez-vous en SSH puis lancez :
 ```bash
-git clone https://github.com/billdoss/maquette-site-actu-eco.git commerceinfo && cd commerceinfo
-npm ci --omit=dev
-cp .env.example .env && nano .env      # NODE_ENV=production, mot de passe admin, SESSION_SECRET
-npm install -g pm2 && pm2 start server.js --name commerceinfo && pm2 save && pm2 startup
+curl -fsSL https://raw.githubusercontent.com/billdoss/maquette-site-actu-eco/main/deploy/install.sh -o install.sh
+sudo bash install.sh commerceinfo.ci votre@email.com
 ```
-Puis placez Nginx devant (port 3000) avec un certificat HTTPS gratuit Let's Encrypt (`certbot --nginx`).
+Le script installe Node.js, Nginx, le pare-feu, le certificat HTTPS gratuit, le démarrage automatique et une sauvegarde chaque nuit (`/var/backups/commerceinfo`). Il affiche à la fin l'adresse du site et le mot de passe administrateur.
+Sans nom de domaine, lancez simplement `sudo bash install.sh` : le site sera accessible par l'adresse IP, sans HTTPS.
+
+Pour installer une nouvelle version : `sudo bash /opt/commerceinfo/deploy/update.sh`.
 
 ### Option 2 : Docker
 ```bash
