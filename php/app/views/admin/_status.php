@@ -1,0 +1,2 @@
+<?php if ($a['status'] === 'published' && is_future($a['published_at'])): ?><span class="badge sched">Programmé</span><?php elseif ($a['status'] === 'published'): ?><span class="badge pub">Publié</span><?php else: ?><span class="badge draft">Brouillon</span><?php endif; ?>
+<?php if (!empty($a['featured'])): ?><span class="badge star">À la Une</span><?php endif; ?><?php if (!empty($a['breaking'])): ?><span class="badge star">En continu</span><?php endif; ?>

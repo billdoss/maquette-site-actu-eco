@@ -2,3 +2,9 @@ node_modules/
 data/
 .env
 *.log
+php/data/*
+!php/data/.htaccess
+!php/data/.gitkeep
+php/uploads/*
+!php/uploads/.htaccess
+!php/uploads/.gitkeep

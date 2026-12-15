@@ -2,6 +2,8 @@
 
 Site d'actualités économiques **Côte d'Ivoire & Afrique**, avec un espace de rédaction pour publier les articles.
 
+> **Version PHP disponible** : le dossier [`php/`](php/) contient la même application en PHP 8, à installer sur un simple hébergement mutualisé (envoi des fichiers par FTP, sans VPS). Voir [`php/LISEZMOI.md`](php/LISEZMOI.md).
+
 ## Ce que fait le site
 
 **Partie publique**
