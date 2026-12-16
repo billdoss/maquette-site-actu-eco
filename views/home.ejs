@@ -65,7 +65,7 @@
 
 <% if (zone.length) { %>
 <section class="section">
-  <div class="sec-head"><h2>Côte d'Ivoire & Afrique</h2><a href="/rubrique/cote-divoire">Tout voir →</a></div>
+  <div class="sec-head"><h2>Côte d'Ivoire, Afrique & Monde</h2><a href="/rubrique/cote-divoire">Tout voir →</a></div>
   <div class="grid g4">
     <% zone.forEach((a) => { %>
     <article class="tile">
@@ -78,6 +78,20 @@
 <% } %>
 
 <%- include('partials/ad', { slot: 'billboard', cls: 'ad-billboard' }) %>
+
+<% if (culture.length) { %>
+<section class="section">
+  <div class="sec-head"><h2>Culture & Sport</h2><span><a href="/rubrique/culture">Culture →</a> &nbsp; <a href="/rubrique/sport">Sport →</a></span></div>
+  <div class="grid g4">
+    <% culture.forEach((a) => { %>
+    <article class="tile">
+      <a href="/article/<%= a.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/pic', { a }) %></a>
+      <div class="body"><span class="kicker"><%= a.cat_name || '' %></span><h3><a href="/article/<%= a.slug %>"><%= a.title %></a></h3></div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
 
 <% if (business.length) { %>
 <section class="section">

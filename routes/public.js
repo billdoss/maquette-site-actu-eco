@@ -46,13 +46,15 @@ router.get('/', (req, res) => {
   const secondary = latest.filter((a) => !used.includes(a.id) && a.kind === 'article').slice(0, 3);
   secondary.forEach((a) => used.push(a.id));
   const feed = latest.slice(0, 8);
-  const zone = q.byCats(['cote-divoire', 'afrique', 'economie', 'industrie-mines', 'agriculture', 'commerce', 'digital'], 4, used);
+  const zone = q.byCats(['cote-divoire', 'afrique', 'international', 'economie', 'industrie-mines', 'agriculture', 'commerce', 'digital'], 4, used);
   zone.forEach((a) => used.push(a.id));
+  const culture = q.byCats(['culture', 'sport'], 4, used);
+  culture.forEach((a) => used.push(a.id));
   const business = q.byCats(['entreprises', 'investir', 'pme', 'finance', 'diaspora'], 3, used);
   const interview = q.byKind.get('interview', 1);
   const analyses = q.byKind.all('analyse', 2);
   res.render('home', {
-    title: null, featured, secondary, feed, zone, business, interview, analyses,
+    title: null, featured, secondary, feed, zone, culture, business, interview, analyses,
     events: q.events.all(3),
     figure: { value: getSetting('figure_value'), text: getSetting('figure_text') },
   });

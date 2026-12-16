@@ -65,7 +65,7 @@
 
 <?php if ($zone): ?>
 <section class="section">
-  <div class="sec-head"><h2>Côte d'Ivoire & Afrique</h2><a href="<?= url('/rubrique/cote-divoire') ?>">Tout voir →</a></div>
+  <div class="sec-head"><h2>Côte d'Ivoire, Afrique & Monde</h2><a href="<?= url('/rubrique/cote-divoire') ?>">Tout voir →</a></div>
   <div class="grid g4">
     <?php foreach ($zone as $a): ?>
     <article class="tile">
@@ -78,6 +78,20 @@
 <?php endif; ?>
 
 <?php partial('ad', ['ads' => $ads, 'slot' => 'billboard', 'cls' => 'ad-billboard']); ?>
+
+<?php if ($culture): ?>
+<section class="section">
+  <div class="sec-head"><h2>Culture & Sport</h2><span><a href="<?= url('/rubrique/culture') ?>">Culture →</a> &nbsp; <a href="<?= url('/rubrique/sport') ?>">Sport →</a></span></div>
+  <div class="grid g4">
+    <?php foreach ($culture as $a): ?>
+    <article class="tile">
+      <a href="<?= url('/article/' . $a['slug']) ?>" tabindex="-1" aria-hidden="true"><?php partial('pic', ['a' => $a]); ?></a>
+      <div class="body"><span class="kicker"><?= e($a['cat_name']) ?></span><h3><a href="<?= url('/article/' . $a['slug']) ?>"><?= e($a['title']) ?></a></h3></div>
+    </article>
+    <?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
 
 <?php if ($business): ?>
 <section class="section">

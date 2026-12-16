@@ -42,11 +42,12 @@ function page_home(): void {
         foreach ($rows as $r) $used[] = (int)$r['id'];
         return $rows;
     };
-    $zone = $byCats(['cote-divoire', 'afrique', 'economie', 'industrie-mines', 'agriculture', 'commerce', 'digital'], 4);
+    $zone = $byCats(['cote-divoire', 'afrique', 'international', 'economie', 'industrie-mines', 'agriculture', 'commerce', 'digital'], 4);
+    $culture = $byCats(['culture', 'sport'], 4);
     $business = $byCats(['entreprises', 'investir', 'pme', 'finance', 'diaspora'], 3);
     view('home', layout([
         'activeSlug' => 'home', 'featured' => $featured, 'secondary' => $secondary, 'feed' => array_slice($recent, 0, 8),
-        'zone' => $zone, 'business' => $business,
+        'zone' => $zone, 'culture' => $culture, 'business' => $business,
         'interview' => latest(1, " AND a.kind = 'interview'")[0] ?? null,
         'analyses' => latest(2, " AND a.kind = 'analyse'"),
         'events' => all('SELECT * FROM events WHERE COALESCE(ends_on, starts_on) >= ? ORDER BY starts_on LIMIT 3', [date('Y-m-d')]),
